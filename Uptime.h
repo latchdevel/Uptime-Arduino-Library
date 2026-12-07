@@ -96,9 +96,9 @@ class Uptime {
          return buffer;
       }
 
-      // Get the "uptime" const char* string from the updated seconds counter
-      static const char* uptime(void) {
-         return toString(update());
+      // Get the "uptime" const char* string using the provided or current milliseconds counter
+      static const char* uptime(uint32_t current_millis = millis()) {
+         return toString(update(current_millis));
       }
 
       // Set the millis() counter "timer0_millis" to any value for testing purposes
@@ -138,6 +138,8 @@ char Uptime::buffer[UPTIME_BUFFER_SIZE]{0};
 
 // "Trailing return type" functions for the main "class methods"
 auto update(void) -> uint32_t{return Uptime::update();}
+auto update(uint32_t value) -> uint32_t {return Uptime::update(value);}
 auto uptime(void) -> const char*{return Uptime::uptime();}
+auto uptime(uint32_t value) -> const char* {return Uptime::uptime(value);}
 
 #endif // UPTIME_H_
